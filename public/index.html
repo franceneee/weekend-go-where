@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Weekend Go Where — Meet somewhere good</title>
+    <meta
+      name="description"
+      content="Find Singapore weekend outings and a fair meeting area for your friends."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23294cec'/%3E%3Cpath d='M9 13l5 16 6-11 6 11 5-16' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <a class="brand" href="./">
+        <span class="logo">w.</span>weekend go where<span class="sg">SINGAPORE</span>
+      </a>
+      <span class="header-note">Good company. A little adventure.</span>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <div class="eyebrow">LESS PLANNING, MORE GOING</div>
+          <h1>So, where are we going?</h1>
+          <p>Find a fair place to meet. Make a day of it.</p>
+        </div>
+        <div class="weekend-stamp">
+          MADE FOR<br />
+          <strong>your next<br />free weekend.</strong>
+        </div>
+      </div>
+      <div class="workspace">
+        <aside class="planner">
+          <form id="planner">
+            <div class="section-label">
+              <span>01</span>
+              <h2>Get the gang together</h2>
+            </div>
+            <label class="check">
+              <input id="ignore-location" type="checkbox" />Ignore the central meeting area
+            </label>
+            <p class="muted" id="location-help">Choose everyone’s nearest MRT area.</p>
+            <div id="people"></div>
+            <button class="add" id="add-person" type="button">+ Add a friend</button>
+            <div class="divider"></div>
+            <div class="section-label">
+              <span>02</span>
+              <h2>Set the mood</h2>
+            </div>
+            <label for="day">When are you heading out?</label>
+            <input id="day" type="date" required />
+            <label for="vibe">What sounds good?</label>
+            <select id="vibe">
+              <option value="all">A bit of everything</option>
+              <option value="art">Art & culture</option>
+              <option value="nature">Fresh air & greenery</option>
+              <option value="market">Markets & little discoveries</option>
+            </select>
+            <label for="budget">Admission budget, per person</label>
+            <select id="budget">
+              <option value="100">Any budget</option>
+              <option value="0">Free entry</option>
+              <option value="20">Up to S$20</option>
+              <option value="50">Up to S$50</option>
+            </select>
+            <label class="check"> <input id="indoor" type="checkbox" />Keep it indoors</label>
+            <button class="primary" type="submit">Find our weekend <span>↗</span></button>
+          </form>
+          <p class="privacy">No home addresses needed. Your choices stay in this page.</p>
+        </aside>
+        <section class="results" aria-label="Your outing suggestions">
+          <div class="results-heading">
+            <h2>Your weekend, sorted.</h2>
+            <span id="result-date"> </span>
+          </div>
+          <div id="meeting" aria-live="polite"></div>
+          <div class="ideas-heading">
+            <h2>Something worth going out for</h2>
+            <span id="count"> </span>
+          </div>
+          <p id="feed-status" class="feed-status" role="status">Loading current events…</p>
+          <div id="activities" aria-live="polite"></div>
+          <section class="search-panel">
+            <div>
+              <h3>What else is happening?</h3>
+              <p>Search the web for events on your chosen date.</p>
+            </div>
+            <form id="search-form">
+              <label class="sr-only" for="keywords">Activity keywords</label>
+              <input id="keywords" placeholder="Jazz, pottery, food festivals…" maxlength="100" />
+              <button type="submit" aria-label="Search Singapore events on the web">↗</button>
+            </form>
+            <a id="all-events" target="_blank" rel="noopener">Browse weekend listings ↗</a>
+            <small
+              >Opens external search. Live events currently cover Suntec Singapore, alongside a few
+              everyday outing ideas.</small
+            >
+          </section>
+        </section>
+      </div>
+      <footer>
+        <span>weekend go where.</span>
+      </footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

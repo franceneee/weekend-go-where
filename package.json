@@ -1,0 +1,22 @@
+{
+  "name": "weekend-go-where",
+  "version": "1.0.0",
+  "description": "Singapore weekend outings and group meeting points, with automatic event updates.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prestart": "npm run format",
+    "start": "node server.js",
+    "predev": "npm run format",
+    "dev": "node --watch server.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "prettier": "3.9.6"
+  }
+}
