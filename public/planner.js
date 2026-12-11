@@ -1,4 +1,5 @@
 import { areas } from './data.js';
+import { eventSource } from './event-sources.js';
 
 export function distance(a, b) {
   const radians = Math.PI / 180;
@@ -38,11 +39,20 @@ export function isDate(value) {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
-export function filterActivities(activities, { date, vibe, budget, indoor, meetingArea }) {
+export function filterActivities(
+  activities,
+  { date, vibe, budget, indoor, meetingArea, keywords = '' },
+) {
   if (!isDate(date) || (meetingArea !== null && !Object.hasOwn(areas, meetingArea))) return [];
+  const words = keywords.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   return activities
     .filter(
       (activity) =>
+        words.every((word) =>
+          `${activity.title} ${activity.detail} ${activity.area}`
+            .toLocaleLowerCase()
+            .includes(word),
+        ) &&
         (!activity.date || (date >= activity.date && date <= activity.end)) &&
         (vibe === 'all' || activity.kind === vibe) &&
         (!indoor || activity.indoor) &&
@@ -51,12 +61,13 @@ export function filterActivities(activities, { date, vibe, budget, indoor, meeti
     .sort((a, b) =>
       meetingArea === null
         ? 0
-        : distance(areas[a.area], areas[meetingArea]) - distance(areas[b.area], areas[meetingArea]),
+        : (a.area === null ? Number.MAX_VALUE : distance(areas[a.area], areas[meetingArea])) -
+          (b.area === null ? Number.MAX_VALUE : distance(areas[b.area], areas[meetingArea])),
     );
 }
 
 export function safeLiveEvents(events) {
-  if (!Array.isArray(events) || events.length > 120) throw new Error('Unexpected event data.');
+  if (!Array.isArray(events) || events.length > 360) throw new Error('Unexpected event data.');
   return events
     .filter(
       (event) =>
@@ -64,15 +75,15 @@ export function safeLiveEvents(events) {
         typeof event.id === 'string' &&
         typeof event.title === 'string' &&
         typeof event.detail === 'string' &&
-        event.area === 'Promenade' &&
+        eventSource(event)?.area === event.area &&
         ['market', 'art', 'other'].includes(event.kind) &&
-        event.indoor === true &&
-        (event.price === 0 || event.price === null) &&
+        (typeof event.indoor === 'boolean' || event.indoor === null) &&
+        (event.price === null || (Number.isFinite(event.price) && event.price >= 0)) &&
         isDate(event.date) &&
         isDate(event.end) &&
         event.end >= event.date &&
         typeof event.url === 'string' &&
-        /^https:\/\/www\.suntecsingapore\.com\/visit-events\/[a-z0-9-]+\/?$/i.test(event.url),
+        Boolean(eventSource(event)),
     )
     .map((event) => ({
       ...event,

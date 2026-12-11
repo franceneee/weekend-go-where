@@ -1,5 +1,6 @@
 node_modules/
 data/
+public/events.json.tmp
 .env
 .env.*
 !.env.example

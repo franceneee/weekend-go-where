@@ -18,7 +18,14 @@ try {
   const saved = JSON.parse(await readFile(cacheFile, 'utf8'));
   if (Array.isArray(saved.events) && Number.isFinite(Date.parse(saved.updatedAt))) initial = saved;
 } catch {
-  /* The first run has no saved feed yet. */
+  // The public export also seeds local development when no private cache exists.
+  try {
+    const saved = JSON.parse(await readFile(new URL('./public/events.json', root), 'utf8'));
+    if (Array.isArray(saved.events) && Number.isFinite(Date.parse(saved.updatedAt)))
+      initial = saved;
+  } catch {
+    /* The first run has no saved feed yet. */
+  }
 }
 
 const events = createEventStore({
@@ -37,6 +44,7 @@ const assets = new Map([
   ['/app.js', ['public/app.js', 'text/javascript; charset=utf-8']],
   ['/data.js', ['public/data.js', 'text/javascript; charset=utf-8']],
   ['/planner.js', ['public/planner.js', 'text/javascript; charset=utf-8']],
+  ['/event-sources.js', ['public/event-sources.js', 'text/javascript; charset=utf-8']],
 ]);
 
 function send(request, response, status, body, type = 'application/json; charset=utf-8') {
@@ -57,7 +65,7 @@ const server = http.createServer(async (request, response) => {
     }
     const pathname = new URL(request.url, 'http://localhost').pathname;
     if (pathname === '/health') return send(request, response, 200, '{"ok":true}');
-    if (pathname === '/api/events') {
+    if (pathname === '/api/events' || pathname === '/events.json') {
       const data = await events.get();
       return send(
         request,

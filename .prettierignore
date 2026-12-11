@@ -1,5 +1,7 @@
 node_modules/
 data/
+public/events.json
+public/events.json.tmp
 package-lock.json
 .env
 .env.*

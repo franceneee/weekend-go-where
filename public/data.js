@@ -59,3 +59,24 @@ export const evergreen = [
     tag: 'INDOOR ESCAPE',
   },
 ];
+
+// Manually verified against the organiser on 2 October 2026; not a web-search result.
+export const verifiedEvents = [
+  {
+    id: 'verified-joo-chiat-street-social-2026',
+    title: 'Joo Chiat Street Social — Car-Free Day',
+    area: null,
+    kind: 'market',
+    indoor: false,
+    price: 0,
+    cost: 'Free entry',
+    date: '2026-10-03',
+    end: '2026-10-03',
+    detail:
+      '3 October, 3:30–9:30pm SGT. Joo Chiat Road, between East Coast Road and Dunman Road. Music, food, wellness and pet activities. Entry is free; purchases and individual activities may cost extra. Manually verified with the organiser on 2 October.',
+    url: 'https://www.kjcba.sg/joochiatstreetsocial/',
+    tile: 'JOO',
+    subtitle: 'STREET SOCIAL',
+    tag: 'VERIFIED EVENT',
+  },
+];

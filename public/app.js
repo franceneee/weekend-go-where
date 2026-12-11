@@ -1,4 +1,4 @@
-import { areas, evergreen } from './data.js';
+import { areas, evergreen, verifiedEvents } from './data.js';
 import {
   distance,
   rankMeetingAreas,
@@ -11,7 +11,7 @@ import {
 const element = (id) => document.getElementById(id);
 const POLL_MS = 10 * 60 * 1000;
 let origins = ['Jurong East', 'Tampines'];
-let activities = [...evergreen];
+let activities = [...evergreen, ...verifiedEvents];
 let lastCheck = 0;
 let refreshing = false;
 
@@ -101,7 +101,7 @@ function activityCard(activity, meetingArea) {
       <h3>${escape(activity.title)}</h3>
       <p>${escape(activity.detail)}</p>
       <div class="activity-bottom">
-        <small>${escape(activity.area)}${meetingArea === null ? '' : ` · ${distance(areas[activity.area], areas[meetingArea]).toFixed(1)} km from meeting area`}</small>
+        <small>${escape(activity.area ?? 'Singapore · MRT area unverified')}${meetingArea === null || activity.area === null ? '' : ` · ${distance(areas[activity.area], areas[meetingArea]).toFixed(1)} km from meeting area`}</small>
         <a href="${escape(activity.url)}" target="_blank" rel="noopener noreferrer">See details ↗</a>
       </div>
     </div>
@@ -126,6 +126,7 @@ function renderResults() {
     budget: Number(element('budget').value),
     indoor: element('indoor').checked,
     meetingArea,
+    keywords: element('keywords').value,
   });
   element('result-date').textContent = new Date(date + 'T12:00:00').toLocaleDateString('en-SG', {
     weekday: 'short',
@@ -159,11 +160,19 @@ async function refreshEvents() {
   if (refreshing) return;
   refreshing = true;
   try {
-    const response = await fetch('/api/events', { signal: AbortSignal.timeout(15000) });
+    const response = await fetch('./events.json', {
+      cache: 'no-cache',
+      signal: AbortSignal.timeout(15000),
+    });
     if (!response.ok) throw new Error('Feed unavailable');
     const data = await response.json();
     if (!Number.isFinite(Date.parse(data.updatedAt))) throw new Error('Missing refresh date');
-    activities = [...evergreen, ...safeLiveEvents(data.events)];
+    const verifiedURLs = new Set(verifiedEvents.map((event) => event.url));
+    activities = [
+      ...evergreen,
+      ...verifiedEvents,
+      ...safeLiveEvents(data.events).filter((event) => !verifiedURLs.has(event.url)),
+    ];
     renderResults();
     const updated = new Date(data.updatedAt).toLocaleString('en-SG', {
       timeZone: 'Asia/Singapore',
@@ -172,15 +181,31 @@ async function refreshEvents() {
       hour: 'numeric',
       minute: '2-digit',
     });
+    const sourceSummary = Object.values(data.sources ?? {})
+      .map((source) => {
+        if (source.configured === false) return 'Broader web discovery is not enabled yet';
+        const old =
+          source.stale ||
+          !source.updatedAt ||
+          Date.now() - Date.parse(source.updatedAt) >= 6 * 60 * 60 * 1000;
+        const sourceDate = source.updatedAt
+          ? new Date(source.updatedAt).toLocaleString('en-SG', {
+              timeZone: 'Asia/Singapore',
+              day: 'numeric',
+              month: 'short',
+              hour: 'numeric',
+              minute: '2-digit',
+            }) + ' SGT'
+          : 'no saved listings';
+        return `${source.name}: ${old ? 'saved / unavailable' : 'updated'} (${sourceDate})`;
+      })
+      .join(' · ');
     element('feed-status').textContent =
-      (data.stale
-        ? 'Showing saved Suntec listings. Last refreshed '
-        : 'Suntec listings refreshed ') +
-      updated +
-      ' SGT. Events refresh automatically every six hours. Check organiser details before going.';
+      (sourceSummary || `Listings refreshed ${updated} SGT`) +
+      '. Check organiser dates, tickets and opening hours.';
   } catch {
     element('feed-status').textContent =
-      'Live Suntec listings are temporarily unavailable. Showing everyday ideas' +
+      'Live event listings are temporarily unavailable. Showing everyday ideas' +
       (activities.some((activity) => activity.date) ? ' and previously loaded events' : '') +
       '. We’ll try again automatically.';
   } finally {
@@ -211,8 +236,11 @@ element('planner').addEventListener('submit', (event) => {
 );
 element('search-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  window.open(searchURL(element('keywords').value), '_blank', 'noopener,noreferrer');
+  renderResults();
+  void refreshEvents();
+  element('activities').scrollIntoView({ block: 'start' });
 });
+element('keywords').addEventListener('input', renderResults);
 renderPeople();
 renderResults();
 refreshEvents();

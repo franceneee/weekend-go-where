@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evergreen } from '../public/data.js';
+import { evergreen, verifiedEvents } from '../public/data.js';
 import {
   rankMeetingAreas,
   filterActivities,
@@ -72,6 +72,7 @@ test('ignoring the meeting area preserves listing order and still applies filter
 test('external event links are restricted and text is escaped for display', () => {
   const valid = {
     id: '1',
+    sourceId: 'suntec',
     title: '<img src=x>',
     detail: 'Details',
     area: 'Promenade',
@@ -91,4 +92,18 @@ test('external event links are restricted and text is escaped for display', () =
     1,
   );
   assert.equal(escapeHTML(valid.title), '&lt;img src=x&gt;');
+});
+
+test('verified Joo Chiat event appears on its date and respects free-entry and indoor filters', () => {
+  const options = {
+    date: '2026-10-03',
+    vibe: 'all',
+    budget: 0,
+    indoor: false,
+    meetingArea: 'City Hall',
+    keywords: 'Joo Chiat',
+  };
+  assert.equal(filterActivities(verifiedEvents, options).length, 1);
+  assert.equal(filterActivities(verifiedEvents, { ...options, indoor: true }).length, 0);
+  assert.equal(filterActivities(verifiedEvents, { ...options, date: '2026-10-04' }).length, 0);
 });

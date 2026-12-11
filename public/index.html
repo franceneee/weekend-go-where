@@ -84,21 +84,25 @@
             <span id="count"> </span>
           </div>
           <p id="feed-status" class="feed-status" role="status">Loading current events…</p>
+          <p class="feed-status">
+            New event listings load automatically. Use the filters to narrow your options.
+          </p>
           <div id="activities" aria-live="polite"></div>
           <section class="search-panel">
             <div>
-              <h3>What else is happening?</h3>
-              <p>Search the web for events on your chosen date.</p>
+              <h3>Find an event</h3>
+              <p>Optional: narrow the automatically loaded events and outing ideas.</p>
             </div>
             <form id="search-form">
               <label class="sr-only" for="keywords">Activity keywords</label>
               <input id="keywords" placeholder="Jazz, pottery, food festivals…" maxlength="100" />
-              <button type="submit" aria-label="Search Singapore events on the web">↗</button>
+              <button type="submit" aria-label="Search events in the list">⌕</button>
             </form>
-            <a id="all-events" target="_blank" rel="noopener">Browse weekend listings ↗</a>
+            <a id="all-events" target="_blank" rel="noopener">Search more on Google ↗</a>
             <small
-              >Opens external search. Live events currently cover Suntec Singapore, alongside a few
-              everyday outing ideas.</small
+              >Automatically discovered events appear alongside venue listings and everyday ideas.
+              Coverage depends on available sources and published event dates. Check the organiser’s
+              details before going.</small
             >
           </section>
         </section>

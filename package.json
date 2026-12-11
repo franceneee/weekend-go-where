@@ -14,6 +14,7 @@
     "dev": "node --watch server.js",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "events:update": "node scripts/update-events.js",
     "test": "node --test"
   },
   "devDependencies": {

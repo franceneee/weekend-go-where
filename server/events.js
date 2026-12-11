@@ -1,13 +1,13 @@
 export const FEED_URL = 'https://www.suntecsingapore.com/visit-events?format=json';
 export const REFRESH_MS = 6 * 60 * 60 * 1000;
-const sgDate = (value) =>
+export const sgDate = (value) =>
   new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Singapore',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
   }).format(new Date(value));
-function plain(value) {
+export function plain(value) {
   return String(value ?? '')
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<[^>]*>/g, ' ')
@@ -53,6 +53,7 @@ export function normalizeFeed(feed, now = Date.now()) {
         end = sgDate(item.endDate);
       return {
         id: 'suntec-' + item.id,
+        sourceId: 'suntec',
         title,
         area: 'Promenade',
         kind: market ? 'market' : art ? 'art' : 'other',
@@ -77,6 +78,15 @@ export async function fetchFeed(fetcher = fetch, now = Date.now()) {
     headers: { Accept: 'application/json' },
     signal: AbortSignal.timeout(12000),
   });
+  return {
+    source: FEED_URL,
+    updatedAt: new Date(now).toISOString(),
+    stale: false,
+    events: normalizeFeed(JSON.parse(await readResponse(response)), now),
+  };
+}
+
+export async function readResponse(response) {
   if (!response.ok) throw new Error('Event source returned ' + response.status);
   const limit = 5 * 1024 * 1024;
   if (Number(response.headers.get('content-length')) > limit)
@@ -102,10 +112,5 @@ export async function fetchFeed(fetcher = fetch, now = Date.now()) {
     bytes.set(chunk, offset);
     offset += chunk.length;
   }
-  return {
-    source: FEED_URL,
-    updatedAt: new Date(now).toISOString(),
-    stale: false,
-    events: normalizeFeed(JSON.parse(new TextDecoder().decode(bytes)), now),
-  };
+  return new TextDecoder().decode(bytes);
 }

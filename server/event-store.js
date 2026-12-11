@@ -1,7 +1,8 @@
-import { fetchFeed, REFRESH_MS } from './events.js';
+import { REFRESH_MS } from './events.js';
+import { fetchCatalog } from './catalog.js';
 
 export function createEventStore({
-  load = fetchFeed,
+  load = fetchCatalog,
   now = Date.now,
   initial = null,
   persist = async () => {},
@@ -10,7 +11,7 @@ export function createEventStore({
   let snapshot = initial;
   let pending = null;
   let lastAttempt = -Infinity;
-  let failed = false;
+  let failed = Boolean(initial?.stale);
   const retryDelay = 5 * 60 * 1000;
 
   async function refresh() {
@@ -22,12 +23,12 @@ export function createEventStore({
     lastAttempt = time;
     pending = (async () => {
       try {
-        const next = await load();
+        const next = await load(snapshot);
         if (!next || !Array.isArray(next.events) || !Number.isFinite(Date.parse(next.updatedAt))) {
           throw new Error('The event source returned invalid data.');
         }
         snapshot = next;
-        failed = false;
+        failed = Boolean(next.stale);
         try {
           await persist(next);
         } catch {
@@ -51,7 +52,8 @@ export function createEventStore({
     if (!snapshot) return null;
     return {
       ...snapshot,
-      stale: failed || now() - Date.parse(snapshot.updatedAt) >= REFRESH_MS,
+      stale:
+        failed || Boolean(snapshot.stale) || now() - Date.parse(snapshot.updatedAt) >= REFRESH_MS,
       events: snapshot.events.filter((event) => event.end >= singaporeDate(now())),
     };
   }
