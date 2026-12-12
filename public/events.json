@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-11T23:47:00.864Z",
+  "updatedAt": "2026-12-12T14:57:25.883Z",
   "stale": false,
   "sources": {
     "suntec": {
       "name": "Suntec Singapore",
-      "updatedAt": "2026-12-11T23:47:00.864Z",
+      "updatedAt": "2026-12-12T14:57:25.883Z",
       "stale": false
     },
     "esplanade": {
       "name": "Esplanade",
-      "updatedAt": "2026-12-11T23:47:00.864Z",
+      "updatedAt": "2026-12-12T14:57:25.883Z",
       "stale": false
     },
     "web": {
@@ -33,23 +33,6 @@
       "end": "2026-12-13",
       "detail": "2026-12-11 to 2026-12-13 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
       "url": "https://www.suntecsingapore.com/visit-events/good-pet-fair-2026",
-      "tile": "SG",
-      "subtitle": "WHAT’S ON",
-      "tag": "SUNTEC EVENT"
-    },
-    {
-      "id": "suntec-6ae06e57eaef541ae666941e",
-      "sourceId": "suntec",
-      "title": "CWS Annual Thanksgiving",
-      "area": "Promenade",
-      "kind": "other",
-      "indoor": true,
-      "price": null,
-      "cost": "Check admission",
-      "date": "2026-12-12",
-      "end": "2026-12-12",
-      "detail": "2026-12-12 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
-      "url": "https://www.suntecsingapore.com/visit-events/cws-annual-thanksgiving",
       "tile": "SG",
       "subtitle": "WHAT’S ON",
       "tag": "SUNTEC EVENT"
