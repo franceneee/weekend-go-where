@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-15T02:16:26.902Z",
+  "updatedAt": "2026-12-16T02:29:30.677Z",
   "stale": false,
   "sources": {
     "suntec": {
       "name": "Suntec Singapore",
-      "updatedAt": "2026-12-15T02:16:26.902Z",
+      "updatedAt": "2026-12-16T02:29:30.677Z",
       "stale": false
     },
     "esplanade": {
       "name": "Esplanade",
-      "updatedAt": "2026-12-15T02:16:26.902Z",
+      "updatedAt": "2026-12-16T02:29:30.677Z",
       "stale": false
     },
     "web": {
@@ -665,40 +665,6 @@
       "tile": "SG",
       "subtitle": "WHAT’S ON",
       "tag": "SUNTEC EVENT"
-    },
-    {
-      "id": "esplanade-389bab32-8cb0-4bed-8635-081cc4ac50d0",
-      "sourceId": "esplanade",
-      "title": "Introduction to Sleeping Beauty",
-      "area": "City Hall",
-      "kind": "art",
-      "indoor": true,
-      "price": null,
-      "cost": "Check admission",
-      "date": "2027-02-13",
-      "end": "2027-02-13",
-      "url": "https://www.esplanade.com/whats-on/festivals-and-series/dance-appreciation-series/2027/introduction-to-sleeping-beauty",
-      "tile": "ART",
-      "subtitle": "WHAT’S ON",
-      "tag": "ESPLANADE EVENT",
-      "detail": "2027-02-13 · Esplanade Concert Hall. Check performance dates, times and tickets with Esplanade; a run may not have a show every day."
-    },
-    {
-      "id": "esplanade-e7064c18-ef48-4184-8485-0483324d71dc",
-      "sourceId": "esplanade",
-      "title": "Stay With Me - MengFM 30th Anniversary Concert",
-      "area": "City Hall",
-      "kind": "art",
-      "indoor": true,
-      "price": null,
-      "cost": "Check admission",
-      "date": "2027-02-27",
-      "end": "2027-02-27",
-      "url": "https://www.esplanade.com/whats-on/festivals-and-series/huayi-chinese-festival-of-arts/2027/stay-with-me-mengfm-30th-anniversary-concert",
-      "tile": "ART",
-      "subtitle": "WHAT’S ON",
-      "tag": "ESPLANADE EVENT",
-      "detail": "2027-02-27 · Esplanade Concert Hall. Check performance dates, times and tickets with Esplanade; a run may not have a show every day."
     }
   ]
 }
