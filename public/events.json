@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-18T00:26:05.702Z",
+  "updatedAt": "2026-12-18T05:39:42.154Z",
   "stale": false,
   "sources": {
     "suntec": {
       "name": "Suntec Singapore",
-      "updatedAt": "2026-12-18T00:26:05.702Z",
+      "updatedAt": "2026-12-18T05:39:42.154Z",
       "stale": false
     },
     "esplanade": {
       "name": "Esplanade",
-      "updatedAt": "2026-12-18T00:26:05.702Z",
+      "updatedAt": "2026-12-18T05:39:42.154Z",
       "stale": false
     },
     "web": {
@@ -395,23 +395,6 @@
       "tag": "SUNTEC EVENT"
     },
     {
-      "id": "suntec-6afa8cfc5152ed58befb2a7d",
-      "sourceId": "suntec",
-      "title": "FSM Invest Expo 2027",
-      "area": "Promenade",
-      "kind": "other",
-      "indoor": true,
-      "price": null,
-      "cost": "Check admission",
-      "date": "2027-01-16",
-      "end": "2027-01-16",
-      "detail": "2027-01-16 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
-      "url": "https://www.suntecsingapore.com/visit-events/fsm-invest-expo-2027",
-      "tile": "SG",
-      "subtitle": "WHAT’S ON",
-      "tag": "SUNTEC EVENT"
-    },
-    {
       "id": "suntec-6afa7b3233223a451b8006cb",
       "sourceId": "suntec",
       "title": "MUIS Haj 2027 Onboarding Session",
@@ -424,6 +407,23 @@
       "end": "2027-01-16",
       "detail": "2027-01-16 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
       "url": "https://www.suntecsingapore.com/visit-events/muis-haj-2027-onboarding-session",
+      "tile": "SG",
+      "subtitle": "WHAT’S ON",
+      "tag": "SUNTEC EVENT"
+    },
+    {
+      "id": "suntec-6afa8cfc5152ed58befb2a7d",
+      "sourceId": "suntec",
+      "title": "FSM Invest Expo 2027",
+      "area": "Promenade",
+      "kind": "other",
+      "indoor": true,
+      "price": null,
+      "cost": "Check admission",
+      "date": "2027-01-16",
+      "end": "2027-01-16",
+      "detail": "2027-01-16 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
+      "url": "https://www.suntecsingapore.com/visit-events/fsm-invest-expo-2027",
       "tile": "SG",
       "subtitle": "WHAT’S ON",
       "tag": "SUNTEC EVENT"
