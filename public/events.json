@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-19T05:29:34.022Z",
+  "updatedAt": "2026-12-19T12:34:55.121Z",
   "stale": false,
   "sources": {
     "suntec": {
       "name": "Suntec Singapore",
-      "updatedAt": "2026-12-19T05:29:34.022Z",
+      "updatedAt": "2026-12-19T12:34:55.121Z",
       "stale": false
     },
     "esplanade": {
       "name": "Esplanade",
-      "updatedAt": "2026-12-19T05:29:34.022Z",
+      "updatedAt": "2026-12-19T12:34:55.121Z",
       "stale": false
     },
     "web": {
@@ -20,23 +20,6 @@
     }
   },
   "events": [
-    {
-      "id": "suntec-6ae059ea2fb11a00fe8d7947",
-      "sourceId": "suntec",
-      "title": "Hi-End Asia 2026",
-      "area": "Promenade",
-      "kind": "other",
-      "indoor": true,
-      "price": null,
-      "cost": "Check admission",
-      "date": "2026-12-17",
-      "end": "2026-12-19",
-      "detail": "2026-12-17 to 2026-12-19 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
-      "url": "https://www.suntecsingapore.com/visit-events/hi-end-asia-2026",
-      "tile": "SG",
-      "subtitle": "WHAT’S ON",
-      "tag": "SUNTEC EVENT"
-    },
     {
       "id": "suntec-6ae05e2cd854400713db6def",
       "sourceId": "suntec",
