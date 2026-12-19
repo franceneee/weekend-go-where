@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-19T12:34:55.121Z",
+  "updatedAt": "2026-12-19T21:30:34.831Z",
   "stale": false,
   "sources": {
     "suntec": {
       "name": "Suntec Singapore",
-      "updatedAt": "2026-12-19T12:34:55.121Z",
+      "updatedAt": "2026-12-19T21:30:34.831Z",
       "stale": false
     },
     "esplanade": {
       "name": "Esplanade",
-      "updatedAt": "2026-12-19T12:34:55.121Z",
+      "updatedAt": "2026-12-19T21:30:34.831Z",
       "stale": false
     },
     "web": {
@@ -50,23 +50,6 @@
       "end": "2026-12-20",
       "detail": "2026-12-19 to 2026-12-20 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
       "url": "https://www.suntecsingapore.com/visit-events/public-garden-2026",
-      "tile": "SG",
-      "subtitle": "WHAT’S ON",
-      "tag": "SUNTEC EVENT"
-    },
-    {
-      "id": "suntec-6ae06d661ea55d152b038171",
-      "sourceId": "suntec",
-      "title": "Reign Championship 2026",
-      "area": "Promenade",
-      "kind": "other",
-      "indoor": true,
-      "price": null,
-      "cost": "Check admission",
-      "date": "2026-12-19",
-      "end": "2026-12-19",
-      "detail": "2026-12-19 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
-      "url": "https://www.suntecsingapore.com/visit-events/reign-championship-2026",
       "tile": "SG",
       "subtitle": "WHAT’S ON",
       "tag": "SUNTEC EVENT"
