@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-20T05:22:28.641Z",
+  "updatedAt": "2026-12-20T12:41:08.524Z",
   "stale": false,
   "sources": {
     "suntec": {
       "name": "Suntec Singapore",
-      "updatedAt": "2026-12-20T05:22:28.641Z",
+      "updatedAt": "2026-12-20T12:41:08.524Z",
       "stale": false
     },
     "esplanade": {
       "name": "Esplanade",
-      "updatedAt": "2026-12-20T05:22:28.641Z",
+      "updatedAt": "2026-12-20T12:41:08.524Z",
       "stale": false
     },
     "web": {
@@ -33,23 +33,6 @@
       "end": "2026-12-20",
       "detail": "2026-12-18 to 2026-12-20 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
       "url": "https://www.suntecsingapore.com/visit-events/twilight-flea-and-feast-2026-2",
-      "tile": "SG",
-      "subtitle": "WHAT’S ON",
-      "tag": "SUNTEC EVENT"
-    },
-    {
-      "id": "suntec-6ae065a11ea55d152b028c71",
-      "sourceId": "suntec",
-      "title": "Public Garden 2026",
-      "area": "Promenade",
-      "kind": "market",
-      "indoor": true,
-      "price": null,
-      "cost": "Check admission",
-      "date": "2026-12-19",
-      "end": "2026-12-20",
-      "detail": "2026-12-19 to 2026-12-20 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
-      "url": "https://www.suntecsingapore.com/visit-events/public-garden-2026",
       "tile": "SG",
       "subtitle": "WHAT’S ON",
       "tag": "SUNTEC EVENT"
