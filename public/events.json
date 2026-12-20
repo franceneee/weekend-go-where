@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-20T12:41:08.524Z",
+  "updatedAt": "2026-12-20T21:47:36.446Z",
   "stale": false,
   "sources": {
     "suntec": {
       "name": "Suntec Singapore",
-      "updatedAt": "2026-12-20T12:41:08.524Z",
+      "updatedAt": "2026-12-20T21:47:36.446Z",
       "stale": false
     },
     "esplanade": {
       "name": "Esplanade",
-      "updatedAt": "2026-12-20T12:41:08.524Z",
+      "updatedAt": "2026-12-20T21:47:36.446Z",
       "stale": false
     },
     "web": {
@@ -20,23 +20,6 @@
     }
   },
   "events": [
-    {
-      "id": "suntec-6ae05e2cd854400713db6def",
-      "sourceId": "suntec",
-      "title": "Twilight: Flea & Feast 2026",
-      "area": "Promenade",
-      "kind": "market",
-      "indoor": true,
-      "price": null,
-      "cost": "Check admission",
-      "date": "2026-12-18",
-      "end": "2026-12-20",
-      "detail": "2026-12-18 to 2026-12-20 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
-      "url": "https://www.suntecsingapore.com/visit-events/twilight-flea-and-feast-2026-2",
-      "tile": "SG",
-      "subtitle": "WHAT’S ON",
-      "tag": "SUNTEC EVENT"
-    },
     {
       "id": "suntec-6ae06cc64c922c3cc8a9548a",
       "sourceId": "suntec",
