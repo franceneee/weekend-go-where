@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-22T00:51:30.449Z",
+  "updatedAt": "2026-12-22T14:24:34.299Z",
   "stale": false,
   "sources": {
     "suntec": {
       "name": "Suntec Singapore",
-      "updatedAt": "2026-12-22T00:51:30.449Z",
+      "updatedAt": "2026-12-22T14:24:34.299Z",
       "stale": false
     },
     "esplanade": {
       "name": "Esplanade",
-      "updatedAt": "2026-12-22T00:51:30.449Z",
+      "updatedAt": "2026-12-22T14:24:34.299Z",
       "stale": false
     },
     "web": {
@@ -20,23 +20,6 @@
     }
   },
   "events": [
-    {
-      "id": "suntec-6ae06cc64c922c3cc8a9548a",
-      "sourceId": "suntec",
-      "title": "Market Leaders Mini-Mastermind Event",
-      "area": "Promenade",
-      "kind": "market",
-      "indoor": true,
-      "price": null,
-      "cost": "Check admission",
-      "date": "2026-12-22",
-      "end": "2026-12-22",
-      "detail": "2026-12-22 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
-      "url": "https://www.suntecsingapore.com/visit-events/market-leaders-mini-mastermind-event-1-9c79a",
-      "tile": "SG",
-      "subtitle": "WHAT’S ON",
-      "tag": "SUNTEC EVENT"
-    },
     {
       "id": "suntec-6ae0636a1ea55d152b02424c",
       "sourceId": "suntec",
