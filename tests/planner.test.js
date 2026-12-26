@@ -56,7 +56,19 @@ test('ignoring the meeting area preserves listing order and still applies filter
   );
   assert.deepEqual(
     filterActivities(evergreen, { ...options, budget: 0 }).map((item) => item.id),
-    ['gardens'],
+    [
+      'walk-east-coast',
+      'walk-admiralty',
+      'walk-little-guilin',
+      'walk-rifle-range',
+      'walk-sembawang',
+      'walk-queenstown-dawson',
+      'trail-pasir-ris',
+      'trail-punggol',
+      'trail-bishan',
+      'trail-chestnut',
+      'gardens',
+    ],
   );
   assert.deepEqual(
     filterActivities(evergreen, { ...options, indoor: true }).map((item) => item.id),
