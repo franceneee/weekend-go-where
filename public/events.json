@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-27T06:06:22.269Z",
+  "updatedAt": "2026-12-27T13:42:05.977Z",
   "stale": false,
   "sources": {
     "suntec": {
       "name": "Suntec Singapore",
-      "updatedAt": "2026-12-27T06:06:22.269Z",
+      "updatedAt": "2026-12-27T13:42:05.977Z",
       "stale": false
     },
     "esplanade": {
       "name": "Esplanade",
-      "updatedAt": "2026-12-27T06:06:22.269Z",
+      "updatedAt": "2026-12-27T13:42:05.977Z",
       "stale": false
     },
     "web": {
@@ -20,23 +20,6 @@
     }
   },
   "events": [
-    {
-      "id": "suntec-6ae0636a1ea55d152b02424c",
-      "sourceId": "suntec",
-      "title": "Mercury Festival Singapore 2026",
-      "area": "Promenade",
-      "kind": "other",
-      "indoor": true,
-      "price": null,
-      "cost": "Check admission",
-      "date": "2026-12-25",
-      "end": "2026-12-27",
-      "detail": "2026-12-25 to 2026-12-27 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
-      "url": "https://www.suntecsingapore.com/visit-events/mercury-festival-singapore-2026-1",
-      "tile": "SG",
-      "subtitle": "WHAT’S ON",
-      "tag": "SUNTEC EVENT"
-    },
     {
       "id": "suntec-6afa8afd2a49297a9f5a7429",
       "sourceId": "suntec",
