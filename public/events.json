@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-29T20:12:59.709Z",
+  "updatedAt": "2026-12-30T06:53:30.780Z",
   "stale": false,
   "sources": {
     "suntec": {
       "name": "Suntec Singapore",
-      "updatedAt": "2026-12-29T20:12:59.709Z",
+      "updatedAt": "2026-12-30T06:53:30.780Z",
       "stale": false
     },
     "esplanade": {
       "name": "Esplanade",
-      "updatedAt": "2026-12-29T20:12:59.709Z",
+      "updatedAt": "2026-12-30T06:53:30.780Z",
       "stale": false
     },
     "web": {
