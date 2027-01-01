@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-31T20:00:02.274Z",
+  "updatedAt": "2027-01-01T07:19:37.829Z",
   "stale": false,
   "sources": {
     "suntec": {
       "name": "Suntec Singapore",
-      "updatedAt": "2026-12-31T20:00:02.274Z",
+      "updatedAt": "2027-01-01T07:19:37.829Z",
       "stale": false
     },
     "esplanade": {
       "name": "Esplanade",
-      "updatedAt": "2026-12-31T20:00:02.274Z",
+      "updatedAt": "2027-01-01T07:19:37.829Z",
       "stale": false
     },
     "web": {
@@ -20,23 +20,6 @@
     }
   },
   "events": [
-    {
-      "id": "suntec-6afa8afd2a49297a9f5a7429",
-      "sourceId": "suntec",
-      "title": "Covenant East New Year 2027",
-      "area": "Promenade",
-      "kind": "other",
-      "indoor": true,
-      "price": null,
-      "cost": "Check admission",
-      "date": "2027-01-01",
-      "end": "2027-01-01",
-      "detail": "2027-01-01 · Suntec Singapore. Check the organiser’s page for times, tickets and entry requirements.",
-      "url": "https://www.suntecsingapore.com/visit-events/covenant-east-new-year-2027",
-      "tile": "SG",
-      "subtitle": "WHAT’S ON",
-      "tag": "SUNTEC EVENT"
-    },
     {
       "id": "suntec-6afa9b7e33223a451b824641",
       "sourceId": "suntec",
